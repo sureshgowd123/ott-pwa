@@ -5,7 +5,7 @@
 <script>
 const $=id=>document.getElementById(id),platforms=['Netflix','Prime Video','JioHotstar','Aha','Crunchyroll','ZEE5','Sun NXT','Apple TV','Sony LIV','MX Player','Lionsgate Play','Discovery+','ETV Win'];
 $('p').innerHTML=platforms.map(p=>`<option>${p}</option>`).join('');
-let S=JSON.parse(localStorage.ott||'null')||{items:[{t:'Harry Potter',p:'JioHotstar',d:'2026-12-25',time:'1:30 PM IST',r:'—',type:'Series',lang:'English, Hindi, Telugu, Tamil',poster:'',link:'https://www.hotstar.com',status:'towatch'}]},view='platforms';
+let S=JSON.parse(localStorage.ott||'null')||{items:[{t:'Mounam',p:'ETV Win',d:'2026-12-27',time:'',r:'—',type:'Movie',lang:'Telugu',poster:'',link:'',status:'towatch'},{t:'Spirit Circle',p:'Crunchyroll',d:'2026-12-27',time:'',r:'—',type:'Series',lang:'Japanese',poster:'',link:'',status:'towatch'},{t:'Harry Potter',p:'JioHotstar',d:'2026-12-25',time:'1:30 PM IST',r:'—',type:'Series',lang:'English, Hindi, Telugu, Tamil',poster:'',link:'https://www.hotstar.com',status:'towatch'}]},view='platforms';
 function save(){localStorage.ott=JSON.stringify(S);render()} window.tab=v=>{view=v;render()};
 function render(){$('head').textContent=view=='platforms'?'Platforms':view=='towatch'?'To Watch':'Watched';
 let items=S.items.filter(i=>view=='platforms'||i.status==view);
